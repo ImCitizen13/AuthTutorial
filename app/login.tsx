@@ -1,15 +1,16 @@
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
 import { AuthContext } from "@/contexts/authContext";
+
+import React, { useContext, useState } from "react";
 import {
     Button,
-    Host,
-    SecureField,
-    TextField,
-    VStack,
-} from "@expo/ui/swift-ui";
-import React, { useContext, useState } from "react";
-import { KeyboardAvoidingView, Platform, StyleSheet, View } from "react-native";
+    KeyboardAvoidingView,
+    Platform,
+    StyleSheet,
+    TextInput,
+    View,
+} from "react-native";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -35,27 +36,20 @@ export default function Login() {
           Sign in to continue
         </ThemedText>
         <View style={styles.content}>
-          <Host matchContents={true}>
-            <VStack spacing={16}>
-              <TextField
-                placeholder="Email"
-                defaultValue={email}
-                onChangeText={setEmail}
-                keyboardType="email-address"
-              />
-
-              <SecureField
-                placeholder="Password"
-                defaultValue={password}
-                onChangeText={setPassword}
-                keyboardType="default"
-              />
-
-              <Button onPress={handleLogin} variant="glassProminent">
-                Login
-              </Button>
-            </VStack>
-          </Host>
+          <TextInput
+            placeholder="Email"
+            defaultValue={email}
+            onChangeText={setEmail}
+            keyboardType="email-address"
+          />
+          <TextInput
+            placeholder="Password"
+            defaultValue={password}
+            onChangeText={setPassword}
+            keyboardType="visible-password"
+            secureTextEntry={true}
+          />
+          <Button onPress={handleLogin} title="Login" />
         </View>
       </ThemedView>
     </KeyboardAvoidingView>

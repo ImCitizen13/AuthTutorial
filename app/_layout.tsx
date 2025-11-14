@@ -1,6 +1,6 @@
 import { AuthProvider } from "@/contexts/authContext";
 import { useColorScheme } from "@/hooks/use-color-scheme";
-import MaterialIcons from "@expo/vector-icons/MaterialIcons";
+import { useLocalAuthentication } from "@/hooks/useLocalAuthentication";
 import {
   DarkTheme,
   DefaultTheme,
@@ -9,7 +9,7 @@ import {
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import React, { useState } from "react";
-import { Appearance, TouchableOpacity } from "react-native";
+import { Appearance } from "react-native";
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
@@ -17,10 +17,11 @@ export default function RootLayout() {
     colorScheme === "dark" ? "dark" : "light"
   );
   Appearance.setColorScheme(theme);
+  useLocalAuthentication();
   return (
     <AuthProvider>
       <ThemeProvider value={theme === "dark" ? DarkTheme : DefaultTheme}>
-        <TouchableOpacity
+        {/* <TouchableOpacity
           style={{
             position: "absolute",
             top: 50,
@@ -37,7 +38,7 @@ export default function RootLayout() {
             size={24}
             color={theme === "dark" ? "white" : "black"}
           />
-        </TouchableOpacity>
+        </TouchableOpacity> */}
         <Stack>
           <Stack.Screen name="(protected)" options={{ headerShown: false, animation: "none" }} />
           <Stack.Screen name="login" options={{ headerShown: true, animation: "none" }} />

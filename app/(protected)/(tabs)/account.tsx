@@ -1,9 +1,8 @@
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
 import { AuthContext } from "@/contexts/authContext";
-import { Button, Host } from "@expo/ui/swift-ui";
 import React, { useContext } from "react";
-import { StyleSheet, View } from "react-native";
+import { Button, StyleSheet, View } from "react-native";
 
 export default function Account() {
   const { logout } = useContext(AuthContext);
@@ -14,12 +13,7 @@ export default function Account() {
     <ThemedView style={styles.container}>
       <ThemedText type="title">Account</ThemedText>
       <View style={styles.content}>
-        {/* Expo UI Swift UI */}
-        <Host matchContents={true}>
-          <Button variant="glassProminent" onPress={handleLogout}>
-            Logout
-          </Button>
-        </Host>
+        <Button onPress={handleLogout} title="Logout" />
       </View>
     </ThemedView>
   );
