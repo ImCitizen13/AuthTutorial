@@ -1,24 +1,49 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+import { AuthProvider } from "@/contexts/authContext";
+import { useColorScheme } from "@/hooks/use-color-scheme";
+import MaterialIcons from "@expo/vector-icons/MaterialIcons";
+import {
+  DarkTheme,
+  DefaultTheme,
+  ThemeProvider,
+} from "@react-navigation/native";
+import { Stack } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import React, { useState } from "react";
+import { Appearance, TouchableOpacity } from "react-native";
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
-
+  const [theme, setTheme] = useState<"light" | "dark">(
+    colorScheme === "dark" ? "dark" : "light"
+  );
+  Appearance.setColorScheme(theme);
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <AuthProvider>
+      <ThemeProvider value={theme === "dark" ? DarkTheme : DefaultTheme}>
+        <TouchableOpacity
+          style={{
+            position: "absolute",
+            top: 50,
+            right: 20,
+            zIndex: 1000,
+            // backgroundColor: "red",
+          }}
+          onPress={() => {
+            setTheme(theme === "light" ? "dark" : "light");
+          }}
+        >
+          <MaterialIcons
+            name={theme === "light" ? "dark-mode" : "light-mode"}
+            size={24}
+            color={theme === "dark" ? "white" : "black"}
+          />
+        </TouchableOpacity>
+        <Stack>
+          <Stack.Screen name="(protected)" options={{ headerShown: false, animation: "none" }} />
+          <Stack.Screen name="login" options={{ headerShown: true, animation: "none" }} />
+          <StatusBar style="auto" />
+        </Stack>
+      </ThemeProvider>
+    </AuthProvider>
   );
 }
